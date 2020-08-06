@@ -1,4 +1,4 @@
-##vector create method
+## vector create method
 ```lua
 set(const &float,const &float)                                  --- return vector2 type
 set(const &float,const &float, const &float)                    --- return vector type
@@ -7,7 +7,7 @@ set(vector2,vector2)                                            --- return matri
 set(const vector&,const vector&, const vector&)                 --- return matrix3 type 
 set(const vector4&,const vector4&, const vector4&, const vector&,)  --- return matrix type 
 ```
-##OOP create method
+## OOP create method
 ```lua
 vector2.new(0)
 vector2:new()
