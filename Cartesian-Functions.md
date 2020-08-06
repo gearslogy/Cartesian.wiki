@@ -50,7 +50,7 @@ print(distance({0,0,1},{0,1,0} ));
 ```
 
 ## matrix from set() function
-```
+```lua
 print(set( set(1,0),    set(0,1) )    )                    -------- matrix2
 print(set( set(1,0,0),  set(0,1,0),  set(0,0,1) )   )      -------- matrix3 set() is a overload function
 print(set({1,0},{0,1}))                                    -------- matrix2 with lua table
