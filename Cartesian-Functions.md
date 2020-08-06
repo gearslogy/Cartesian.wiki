@@ -51,8 +51,25 @@ print(distance({0,0,1},{0,1,0} ));
 
 ### table to matrix
 ```lua
-print(table_to_matrix2({1,1, 2,2}) )                           -- matrix2
-print(table_to_matrix3({1,1,1, 2,2,2, 3,3,3}) )                -- matrix3
-print(table_to_matrix({1,1,1,1, 2,2,2,2, 3,3,3,3, 4,4,4,4}) )  -- matrix
+print(table_to_matrix2({1,1, 2,2}) )                           --- matrix2
+print(table_to_matrix3({1,1,1, 2,2,2, 3,3,3}) )                --- matrix3
+print(table_to_matrix({1,1,1,1, 2,2,2,2, 3,3,3,3, 4,4,4,4}) )  --- matrix
+
+print("----- table mat*mat ----")
+local table_mat22 = t_matrix2_mul_matrix2({1,2, 3,4},{4,2, 3,1})  -- 22 table matrix * 22 table matrix
+local mat22 = table_to_matrix2(table_mat22)                       --- convert to normal matrix2
+
+
+local table_mat33 = t_matrix3_mul_matrix3({1,2,3, 1,21,31, 21,10,13},{12,1,33, 15,0.8,25, 10,5,7})                                            -- 33 table matrix * 33 table matrix
+local mat33 = table_to_matrix3(table_mat33)          -- convert to normal matrix3
+
+local table_mat44 = t_matrix_mul_matrix({1,2,3,4, 1,21,31,13, 123,21,10,13, 76,3,1,5},{12,1,33,56, 15,0.8,10,25, 32,1,323,16, 12,1,323,16})   -- 44 table matrix * 44 table matrix
+local mat44 = table_to_matrix(table_mat44)                   --convert to normal matrix
+
+
+print(mat22)
+print(mat33)
+print(mat44)
+
 ```
 
