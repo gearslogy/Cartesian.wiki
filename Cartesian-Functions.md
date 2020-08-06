@@ -71,7 +71,7 @@ setmatrix2(mat2,0,0,1000)
 setmatrix3(mat3,0,0,1000)
 setmatrix(mat4,0,0,1000)
 ```
-## transform(),scale(),rotate() but only support matrix4
+## matrix function: transform(),scale(),rotate() but only support matrix4
 ```lua
 print("-----transform Matrix only support matrix4--------")
 local mat4 = matrix.new(1.0)
@@ -107,7 +107,10 @@ print(mat2_inverse)
 print(mat3_inverse)
 print(mat4_inverse)
 ```
-
+## transpose() matrix
+```lua
+transpose(mat4)
+```
 
 ## matrix from a flat table &&table to matrix 
 ```lua
