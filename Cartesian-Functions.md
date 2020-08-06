@@ -9,10 +9,10 @@ set(const vector4&,const vector4&, const vector4&, const vector&,)  --- return m
 ```
 ## OOP create method
 ```lua
-vector2.new(0)
-vector2:new()
-vector:new()
-vector4:new()
+vector2.new(1,1)
+vector2:new(1,1)
+vector:new(1,1,1)
+vector4:new(1,1,1,1)
 ```
 
 ## normalize(),dot(),cross(),length(),distance()
