@@ -1,4 +1,4 @@
-## vector create method
+## vector create use set() function
 ```lua
 set(const &float,const &float)                                  --- return vector2 type
 set(const &float,const &float, const &float)                    --- return vector type
@@ -48,6 +48,66 @@ print('------------distance()-------------------')
 print(distance(set(0,0,2), set(0,3,0) ));
 print(distance({0,0,1},{0,1,0} ));
 ```
+
+## matrix from set() function
+```
+print(set( set(1,0),    set(0,1) )    )                    -------- matrix2
+print(set( set(1,0,0),  set(0,1,0),  set(0,0,1) )   )      -------- matrix3 set() is a overload function
+print(set({1,0},{0,1}))                                    -------- matrix2 with lua table
+print(set({1,0,0},{0,1,0},{0,0,1}) )                       -------- matrix3 with lua table
+```
+## matrix from OOP
+```lua
+local mat2 = matrix2.new(1)
+local mat3 = matrix3.new(1)
+local mat4 = matrix.new(1)
+print(mat2)
+print(mat3)
+print(mat4)
+```
+## change matrix value
+```lua
+setmatrix2(mat2,0,0,1000)
+setmatrix3(mat3,0,0,1000)
+setmatrix(mat4,0,0,1000)
+```
+## transform(),scale(),rotate() but only support matrix4
+```lua
+print("-----transform Matrix only support matrix4--------")
+local mat4 = matrix.new(1.0)
+mat4 = transform(mat4,set(0,1,0))
+print(mat4)
+
+print("-----Scale Matrix only support matrix4--------")
+local mat4 = matrix.new(1.0)
+mat4 = scale(mat4,set(0.5,0.5,0.2))
+print(mat4)
+
+print("-----Rotate Matrix only support matrix4--------")
+local col1 = set(1,0,0,0)
+local col2 = set(0,1,0,0)
+local col3 = set(0,0,1,0)
+local col4 = set(0,0,0,1)
+local mat4 = set(col1,col2,col3,col4)    --- matrix4  --- also can create mat4 with : matrix.new(1.0) or matrix:new(1.0)
+local mat4_rot = rotate(mat4,radians(60),set(0,1,0) )
+print(mat4_rot)
+
+print("-----Rotate Matrix only support matrix4,but use table--------")
+local mat4_rot = rotate({1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1},radians(60), {0,1,0})
+print(mat4_rot)
+```
+
+
+## inverse() matrix
+```lua
+local mat2_inverse = invert(mat2)
+local mat3_inverse = invert(mat3)
+local mat4_inverse = invert(mat4)
+print(mat2_inverse)
+print(mat3_inverse)
+print(mat4_inverse)
+```
+
 
 ## matrix from a flat table &&table to matrix 
 ```lua
