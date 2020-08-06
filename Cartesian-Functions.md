@@ -49,3 +49,10 @@ print(distance(set(0,0,2), set(0,3,0) ));
 print(distance({0,0,1},{0,1,0} ));
 ```
 
+### table to matrix
+```lua
+print(table_to_matrix2({1,1, 2,2}) )                           -- matrix2
+print(table_to_matrix3({1,1,1, 2,2,2, 3,3,3}) )                -- matrix3
+print(table_to_matrix({1,1,1,1, 2,2,2,2, 3,3,3,3, 4,4,4,4}) )  -- matrix
+```
+
