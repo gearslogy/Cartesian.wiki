@@ -171,12 +171,12 @@ print(mat44)
 ```
 
 ### matrix  *  vector , but all of that are table!  用lua table操作矩阵，也就是table就是矩阵，table就是向量
-* t_matrix_mul_vector4(matrixtable,vectortable) :matrix4 table * vector4 table,return vector4 table,矩阵乘以向量，都是用table实现，返回table
-* t_matrix3_mul_vector(matrixtable,vectortable) :matrix3 table * vector table,return vector3 table，矩阵乘以向量，都是用table实现，返回table
-* t_matrix2_mul_vector2(matrixtable,vectortable):matrix2 table * vector2 table,return vector2 table，矩阵乘以向量，都是用table实现，返回table
-* table_to_vector4(table) : return a vector4 type，把table转换成vector4类型，注意这个函数没做类型安全。
-* table_to_vector(table) : return a vector type ，把table转换成vector类型，这个函数没做类型安全。
-* table_to_vector2(table) : return a vector type ，把table转换成vector2类型，这个函数没做类型安全。
+* ```t_matrix_mul_vector4(matrixtable,vectortable)``` :matrix4 table * vector4 table,return vector4 table,矩阵乘以向量，都是用table实现，返回table
+* ```t_matrix3_mul_vector(matrixtable,vectortable)``` :matrix3 table * vector table,return vector3 table，矩阵乘以向量，都是用table实现，返回table
+* ```t_matrix2_mul_vector2(matrixtable,vectortable)```:matrix2 table * vector2 table,return vector2 table，矩阵乘以向量，都是用table实现，返回table
+* ```table_to_vector4(table)``` : return a vector4 type，把table转换成vector4类型，注意这个函数没做类型安全。
+* ```table_to_vector(table)``` : return a vector type ，把table转换成vector类型，这个函数没做类型安全。
+* ```table_to_vector2(table)``` : return a vector type ，把table转换成vector2类型，这个函数没做类型安全。
 ```lua
 print("------ mat table * vec table -------------")
 local vec4_table = t_matrix_mul_vector4({1,2,3,4, 1,21,31,13, 123,21,10,13, 76,3,1,5},{12,1,33,56, 15,0.8,10,25, 32,1,323,16, 12,1,323,16} , {1,2,3,4})    -- 44 table matrix * vec4 table; return table
