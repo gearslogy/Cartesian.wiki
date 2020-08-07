@@ -84,7 +84,13 @@ setmatrix2(mat2,0,0,1000)
 setmatrix3(mat3,0,0,1000)
 setmatrix(mat4,0,0,1000)
 ```
-## matrix function: transform(),scale(),rotate() but only support matrix4
+## matrix function 
+* ```transform(const matrix4&, const vector3 &)```,but only support matrix4,overloaded function.oop imp. return matrix4 type。返回44矩阵.
+* ```transform(const table&, const table&)```,but only support matrix4,overloaded function.args is table imp. return matrix4 type。返回44矩阵。但是参数是lua_table
+* ```scale(const matrix4&, const vector3 &)```,but only support matrix4, return matrix4
+* ```scale(const table&, const table&)```,but only support matrix4,args are table,return matrix4
+* ```rotate(const matrix4&, const vector3 &)```,but only support matrix4,return matrix4
+* ```rotate(const table&, const table&)```,but only support matrix4,args are tablereturn matrix4
 ```lua
 print("-----transform Matrix only support matrix4--------")
 local mat4 = matrix.new(1.0)
@@ -111,7 +117,10 @@ print(mat4_rot)
 ```
 
 
-## inverse() matrix
+### inverse() matrix,overloaded function, 求矩阵的逆，是个重载函数
+* ```inverse(const matrix2& )```
+* ```inverse(const matrix3& )```
+* ```inverse(const matrix& )```
 ```lua
 local mat2_inverse = invert(mat2)
 local mat3_inverse = invert(mat3)
@@ -120,12 +129,24 @@ print(mat2_inverse)
 print(mat3_inverse)
 print(mat4_inverse)
 ```
-## transpose() matrix
+### transpose() matrix，转置矩阵函数
 ```lua
 transpose(mat4)
 ```
 
 ## matrix from a flat table &&table to matrix 
+* ```t_matrix2_mul_matrix2(matrixtable,matrixtable)```  : return matrix2 table , matrix2 table * matrix2 table，矩阵table*矩阵table，返回table类型
+
+* ```t_matrix3_mul_matrix3(matrixtable,matrixtable)```  : return matrix3 table , matrix3 table * matrix3 table，矩阵table*矩阵table，返回table类型
+
+* ```t_matrix_mul_matrix(matrixtable,matrixtable)```    : return matrix table , matrix table * matrix table，矩阵table*矩阵table，返回table类型
+
+* ```table_to_matrix2(matrixtable)```     : convert matrix table to matrix2 type and return matrix2,把矩阵table转换成真正的matrix2类型。返回matrix2
+
+* ```table_to_matrix3(matrixtable)```     : convert matrix table to matrix3 type and return matrix3,把矩阵table转换成真正的matrix3类型。返回matrix3
+
+* ```table_to_matrix(matrixtable)```      : convert matrix table to matrix4 type and return matrix,把矩阵table转换成真正的matrix类型。返回matrix
+
 ```lua
 print(table_to_matrix2({1,1, 2,2}) )                           --- matrix2
 print(table_to_matrix3({1,1,1, 2,2,2, 3,3,3}) )                --- matrix3
@@ -148,6 +169,32 @@ print(mat33)
 print(mat44)
 
 ```
+
+### matrix  *  vector , but all of that are table!  用lua table操作矩阵，也就是table就是矩阵，table就是向量
+* t_matrix_mul_vector4(matrixtable,vectortable) :matrix4 table * vector4 table,return vector4 table,矩阵乘以向量，都是用table实现，返回table
+* t_matrix3_mul_vector(matrixtable,vectortable) :matrix3 table * vector table,return vector3 table，矩阵乘以向量，都是用table实现，返回table
+* t_matrix2_mul_vector2(matrixtable,vectortable):matrix2 table * vector2 table,return vector2 table，矩阵乘以向量，都是用table实现，返回table
+* table_to_vector4(table) : return a vector4 type，把table转换成vector4类型，注意这个函数没做类型安全。
+* table_to_vector(table) : return a vector type ，把table转换成vector类型，这个函数没做类型安全。
+* table_to_vector2(table) : return a vector type ，把table转换成vector2类型，这个函数没做类型安全。
+```lua
+print("------ mat table * vec table -------------")
+local vec4_table = t_matrix_mul_vector4({1,2,3,4, 1,21,31,13, 123,21,10,13, 76,3,1,5},{12,1,33,56, 15,0.8,10,25, 32,1,323,16, 12,1,323,16} , {1,2,3,4})    -- 44 table matrix * vec4 table; return table
+local vec3_table = t_matrix3_mul_vector({1,2,3, 1,21,31, 21,10,13},{12,1,33, 15,0.8,25, 10,5,7},{1,2,3})                                                   -- 33 table matrix * vec3 table; return table
+local vec2_table = t_matrix2_mul_vector2({1,2, 3,4}, {1,2})                                                                                                -- 22 table matrix * vec2 table; return table
+
+local vec4 = table_to_vector4(vec4_table)    --- return vector4 type
+local vec3 = table_to_vector(vec3_table)     --- return vector type
+local vec2 = table_to_vector2(vec2_table)    --- return vector2 type
+
+print(vec4)
+print(vec3)
+print(vec2)
+```
+
+
+
+
 
 ## astable() convert vector vector2 vector4 , matrix2 matrix3 matrix4 type to lua table
 ```lua
