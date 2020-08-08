@@ -170,7 +170,8 @@ print(mat44)
 
 ```
 
-### matrix  *  vector , but all of that are table!  用lua table操作矩阵，也就是table就是矩阵，table就是向量
+### Matrix * vector = vector 
+matrix  *  vector , but all of that are table!  用lua table操作矩阵，也就是table就是矩阵，table就是向量
 * ```t_matrix_mul_vector4(matrixtable,vectortable)``` :matrix4 table * vector4 table,return vector4 table,矩阵乘以向量，都是用table实现，返回table
 * ```t_matrix3_mul_vector(matrixtable,vectortable)``` :matrix3 table * vector table,return vector3 table，矩阵乘以向量，都是用table实现，返回table
 * ```t_matrix2_mul_vector2(matrixtable,vectortable)```:matrix2 table * vector2 table,return vector2 table，矩阵乘以向量，都是用table实现，返回table
