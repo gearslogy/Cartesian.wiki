@@ -145,6 +145,19 @@ print(mat2_inverse)
 print(mat3_inverse)
 print(mat4_inverse)
 ```
+### lookat() return matrix4,used to world space to camera space
+创建一个从世界空间到摄像机空间矩阵
+```lua
+lookat(vector &eye, vector &target , vector &up)
+lookat(table &eye, table &target , table &up)
+```
+
+### persp() return perspective matrix4 
+返回一个投射矩阵
+```
+persp(float fov, flaot aspect, float nearplane, float farplane);
+```
+
 ### transpose() matrix，转置矩阵函数
 ```lua
 transpose(mat4)
