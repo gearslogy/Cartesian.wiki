@@ -155,7 +155,7 @@ lookat(table &eye, table &target , table &up)
 ### persp() return perspective matrix4 
 返回一个投射矩阵
 ```
-persp(float fov, flaot aspect, float nearplane, float farplane);
+persp(float fov, float aspect, float nearplane, float farplane);
 ```
 
 ### transpose() matrix，转置矩阵函数
