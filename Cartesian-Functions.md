@@ -115,7 +115,23 @@ print("-----Rotate Matrix only support matrix4,but use table--------")
 local mat4_rot = rotate({1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1},radians(60), {0,1,0})
 print(mat4_rot)
 ```
+### determinant() funciton,return float
+求矩阵的行列式值,是个重载函数,返回float
+* ```determinant(matrix2)```
+* ```determinant(matrix3)```
+* ```determinant(matrix)```
+* ```determinant(table)``` : get a table det, table length must be 4(mat22),9(mat33),16(mat44)
 
+### ident* matrix:
+Returns the identity matrix
+* ```ident3()``` return matrix3
+* ```ident()``` return matrix
+* ```ident2()```return  matrix2
+### table_ident3()
+Returns the identity matrix, return table of identity matrix
+* ```table_ident3()``` return matrix3 table
+* ```table_ident()``` return matrix table
+* ```table_ident2()```return  matrix2 table
 
 ### inverse() matrix,overloaded function, 求矩阵的逆，是个重载函数
 * ```inverse(const matrix2& )```
