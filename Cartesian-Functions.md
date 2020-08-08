@@ -196,7 +196,8 @@ print(vec2)
 
 
 
-## astable() convert vector vector2 vector4 , matrix2 matrix3 matrix4 type to lua table
+## astable() 
+convert vector vector2 vector4 , matrix2 matrix3 matrix4 type to lua table
 ```lua
 local vec2 = vector2.new(1,1)
 local vec3 = vector.new(2,2,2)
