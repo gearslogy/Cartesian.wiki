@@ -31,3 +31,22 @@ for k=1,npoints(m) do
     print("id:",k, "foo:",foo_att_value );
 end
 ```
+Console:
+```
+current mesh have points num:   3
+------- Debug current attrib names -------------
+v:connectivity
+v:point
+v:removed
+------- now add float attrib:foo  -------------
+------- after add attrib:foo -----------
+v:connectivity
+v:point
+v:removed
+foo
+------- change id=0 point attrib value -----------
+id:     1       foo:    100
+id:     2       foo:    0
+id:     3       foo:    0
+
+```
