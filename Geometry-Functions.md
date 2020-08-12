@@ -1,4 +1,4 @@
-## create a mesh and add a float attribute
+## Simple : create a mesh and add a float attribute
 ```lua
 local m = mesh.new();
 local pt0 = addpoint(m, {0,0,0} );
@@ -50,3 +50,48 @@ id:     2       foo:    0
 id:     3       foo:    0
 
 ```
+
+## functions
+#### add a point attrib:"foo", default value is "default"，success will return true . 添加一个点foo属性，默认值是"default":
+* add_string_pointattrib(mesh, "foo", "default")   
+
+#### set point value of id= 0 . 设置0号点属性foo的值是"master":
+* set_string_pointattrib(mesh, "foo", 0 , "master")
+
+#### int attribute operation:
+* add_int_pointattrib(mesh, "foo", 100)   
+* set_int_pointattrib(mesh, "foo", 0 , 1000)
+
+#### float attribute operation:
+* add_float_pointattrib(mesh, "foo", 100.0)   
+* set_float_pointattrib(mesh, "foo", 0 , 111.0)
+
+#### get point attribute values,return lua table,获取点属性的值，返回table
+* get_string_pointattribvalues(m,"foo");
+```lua
+local m = mesh.new();
+local pt0 = addpoint(m, {0,0,0} );
+local pt1 = addpoint(m, {1,0,0} );
+local pt2 = addpoint(m, {1,1,0} );
+addface(m,pt0,pt1,pt2)
+print("----------------add a string attrib, name: foo------------------")
+add_string_pointattrib(m,"foo", "default")      -- add the "foo string attrib", default value:"default"
+set_string_pointattrib(m,"foo", 0 ,"Master");   -- change first vertex value = "Master"
+local getfoovalues = get_string_pointattribvalues(m,"foo");
+
+for k=1,#getfoovalues do
+	print(getfoovalues[k]) 
+end
+```
+console output:
+```
+----------------add a string attrib, name: foo------------------
+Master
+default
+default
+```
+#### get int tables of attribute "foo",获取点上面的int属性"foo",返回table
+* get_int_pointattribvalues(m,"foo");
+
+#### get float tables of attribute "foo"获取点上面的float属性"foo",返回table
+* get_float_pointattribvalues(m,"foo");
