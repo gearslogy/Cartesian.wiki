@@ -58,13 +58,16 @@ local pt1 = addpoint(m, {1,0,0} );
 local pt2 = addpoint(m, {1,1,0} );
 addface(m,pt0,pt1,pt2)
 
+-- set ptnum == 1 position
 setpos(m,1,set(4,4,4))
-print( getpos(m,1) )
+print( getpos(m,1) )  -- print ptnum == 1 position
 
+-- set strings position data
 local pos_data = { {1,2,3},{4,5,6},{7,8,9} }
 print(pos_data)
 setposvalues(m,  pos_data)
 
+-- loop and print the position data
 for i,d in ipairs( getposvalues(m) ) do
     io.write("ptnum:", i, " ")
     for k,v in ipairs(d) do
