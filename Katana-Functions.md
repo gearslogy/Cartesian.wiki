@@ -35,7 +35,7 @@
 * ```renamechild("houdini","maya")```
 
 > copy another location to current child 
-* ```copyLocation("houdini","/root/world/geo/primitive1",1)```
+* ```copylocation("houdini","/root/world/geo/primitive1",1)```
 
 > stop cooking
 * ```stop()```
