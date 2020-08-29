@@ -45,3 +45,11 @@
 
 > clear all attribs
 * ```clearattrib()```
+
+> read mesh to katana
+```
+settype("polymesh")
+local m = mesh.new()
+readmesh(m,"d:/test.off")
+attachmesh(m)
+```
