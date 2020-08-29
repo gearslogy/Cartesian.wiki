@@ -47,13 +47,13 @@
 * ```clearattrib()```
 
 > write mesh to disk
-```
+```lua
 local m = geoself()
 savemesh(m,"d:/test.off")
 ```
 
 > read mesh to katana
-```
+```lua
 settype("polymesh")
 local m = mesh.new()
 readmesh(m,"d:/test.off")
