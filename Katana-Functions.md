@@ -46,6 +46,12 @@
 > clear all attribs
 * ```clearattrib()```
 
+> write mesh to disk
+```
+local m = geoself()
+savemesh(m,"d:/test.off")
+```
+
 > read mesh to katana
 ```
 settype("polymesh")
